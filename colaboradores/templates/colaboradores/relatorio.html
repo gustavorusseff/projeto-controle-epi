@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Relatório de Empréstimos</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstra
+p.min.css" rel="stylesheet">
+</head>
+
+<body class="p-4">
+    <div class="container">
+        <h2>Relatório de Empréstimos</h2>
+        <form method="get" class="mb-4">
+            <input type="text" name="nome" placeholder="Pesquisar por
+colaborador" class="form-control" value="{{ request.GET.nome }}">
+            <button type="submit" class="btn btn-primary
+mt-2">Buscar</button>
+        </form>
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Colaborador</th>
+                    <th>Equipamento</th>
+                    <th>Data Empréstimo</th>
+                    <th>Data Prevista Devolução</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for emprestimo in emprestimos %}
+                <tr>
+                    <td>{{ emprestimo.colaborador.nome }}</td>
+                    <td>{{ emprestimo.equipamento }}</td>
+                    <td>{{ emprestimo.data_emprestimo }}</td>
+                    <td>{{ emprestimo.data_devolucao_prevista
+                        }}</td>
+                    <td>{{ emprestimo.status }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.
+bundle.min.js"></script>
+</body>
+
+</html>
